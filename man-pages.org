@@ -1,6 +1,7 @@
 * Manual pages
-  #+CAPTION: Unix Programmer's Manual
-  [[/images/Home/unix-programmer-manual.jpg]]
+#+CAPTION: Unix Programmer's Manual
+#+ATTR_HTML: width="160px"
+[[/images/Home/unix-programmer-manual.jpg]]
 
   Historically, man pages are actually pages of the physical book,
   /Unix Programmer's Manual/.    The book consists of multiple
