@@ -1,0 +1,90 @@
+* Manual pages
+  #+CAPTION: Unix Programmer's Manual
+  [[/images/Home/unix-programmer-manual.jpg]]
+
+  Historically, man pages are actually pages of the physical book,
+  /Unix Programmer's Manual/.    The book consists of multiple
+  sections, hence the man pages are divided into multiple sections.
+  Names and subjects of each section varies depending on the
+  systems, but here are sections of Linux:
+
+  - Section 1: User commands
+  - Section 8: Administration and privileged commands
+  - Section 2: System calls
+  - Section 3: Library functions
+  - Section 4: Special files
+  - Section 5: File formats and filesystems
+  - Section 6: Games
+  - Section 7: Overview and miscellany
+
+  Here are sections of FreeBSD:
+  - Section 1: General commands (tools and utilities)
+  - Section 2: System calls and error numbers
+  - Section 3: The C libraries
+  - Section 4: Devices and device drivers
+  - Section 5: File formats
+  - Section 6: Games
+  - Section 7: Miscellaneous information
+  - Section 8: System maintenance procedures and commands 
+  - Section 9: System kernel interface
+
+  Here are sections of SmartOS(Solaris):
+  - Section 1: Commands and application programs
+  - Section 2: System calls and error numbers
+  - Section 3: Functions and libraries
+  - Section 4: File formats and configurations
+  - Section 5: Miscellany
+  - Section 7: Special files
+  - Section 9: Kernel concepts
+
+  To specify a certain page in the manual, people uses something
+  like =ls(1)= or =printf(3)=.  The former says that "/ls/ in
+  Section 1", and the latter says that "/printf/ in Section 3".
+
+  Most sections contain the /intro/ page, describing the topic of the
+  section.  You can get the short summary of introduction using
+  =whatis(1)=.  Or, using =man(1)=:
+
+#+BEGIN_SRC sh
+  $ whatis intro
+  intro                (1)  - introduction to user commands
+  intro                (2)  - introduction to system calls
+  intro                (3)  - introduction to library functions
+  intro                (4)  - introduction to special files
+  intro                (5)  - introduction to file formats and filesystems
+  intro                (6)  - introduction to games
+  intro                (7)  - introduction to overview and miscellany section
+  intro                (8)  - introduction to administration and privileged commands
+
+  $ whatis printf
+  printf               (1)  - format and print data
+  printf               (1p)  - write formatted output
+  printf               (3)  - formatted output conversion
+  printf               (3p)  - print formatted output
+  printf [builtins]    (1)  - bash built-in commands, see bash(1)
+  printf [fprintf]     (3p)  - print formatted output
+
+  # show the man page of printf, whomever found first
+  $ man printf 
+
+  # show the man page of printf in section 3.
+  $ man -s 3 printf # works in Linux, SmartOS
+  $ man 3 printf    # works in Linux, FreeBSD
+  $ man -S 3 printf # works in FreeBSD
+#+END_SRC
+
+  You might have some problem on running =man -s 3 printf= on SmartOS,
+  Some systems may have subsections, so that in addition to the section
+  number, it may have something like /1p/, /3c/, /3p/, and so on.  For
+  example, the C library function, =printf= can be found on /3c/ section
+  in SmartOS, thus =man -s 3c printf= may work as expected.
+
+  From now on, most examples and man pages are from a Linux system.  If
+  you have a problem to browse the man pages of specific keyword, try
+  use =whatis(1)= command first, identify the section number, and use
+  the =man= example above.
+
+
+
+
+
